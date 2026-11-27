@@ -1,0 +1,33 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+      - data/raw/state_farm
+      - src/prepare.py
+    params:
+      - configs/params.yaml:
+          - prepare
+    outs:
+      - data/processed
+  train:
+    cmd: python src/train.py
+    deps:
+      - data/processed
+      - src/train.py
+      - src/model.py
+      - src/data.py
+    params:
+      - configs/params.yaml:
+          - train
+    outs:
+      - models/model.pth
+      - models/meta.json
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - data/processed
+      - models/model.pth
+      - src/evaluate.py
+    metrics:
+      - reports/metrics.json:
+          cache: false

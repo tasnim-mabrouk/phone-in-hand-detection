@@ -1,0 +1,18 @@
+prepare:
+  seed: 42
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+train:
+  architecture: resnet50      # resnet50 | mobilenet_v2 | efficientnet_b0
+  contexts: driving,classroom # driving | classroom | driving,classroom
+  image_size: 224
+  batch_size: 32
+  epochs: 8
+  learning_rate: 0.0001
+  num_workers: 2
+  seed: 42
+
+evaluate:
+  threshold: 0.5
