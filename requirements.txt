@@ -7,10 +7,5 @@ pillow
 opencv-python
 pyyaml
 matplotlib
-mlflow
-dvc
-evidently
-fastapi
-uvicorn
 python-multipart
 pytest
